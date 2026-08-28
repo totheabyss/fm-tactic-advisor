@@ -1,3 +1,5 @@
+# VAMO QUEBRAR TUDO E DEPOIS DAR PR
+
 # ⚽ FM Tactic Advisor
 
 A Python/Tkinter application that recommends a tactical approach based on
