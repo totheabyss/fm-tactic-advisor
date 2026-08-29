@@ -1,0 +1,26 @@
+
+positions = {
+    "GK" ,
+    "cb_left",
+    "cb_center",
+    "cb_right",
+    "fb_left",
+    "fb_right",
+    "wb_left",
+    "wb_right",
+    "dm_left",
+    "dm_center",
+    "dm_right",
+    "cm_left",
+    "cm_center",
+    "cm_right",
+    "wm_left",
+    "wm_right",
+    "w_left",
+    "w_right",
+    "cam_left",
+    "cam_right",
+    "st_left",
+    "st_center",
+    "st_right"
+}

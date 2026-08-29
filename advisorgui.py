@@ -28,6 +28,7 @@ class AdvisorGui:
         self.tactical_frame()
         self.objective_frame()
         self.team_frame()
+        self.field_frame()
         self.suggestion_frame(self.tactic_var,self.obj_var,self.stars)
 
         self.window.mainloop()
@@ -134,3 +135,6 @@ class AdvisorGui:
         if tactic == "" or objective == "" or stars[0] == 0 or stars[1] == 0 or stars[2] ==0:
             tk.messagebox.showerror(message="Fill all the field first")
             return
+
+    def field_frame(self):
+        
