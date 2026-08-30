@@ -3,6 +3,7 @@ from tkinter import messagebox
 from positions import positions
 from formations import formations
 from tkinter import ttk
+from gifs import objective_gifs,tactical_gifs
 
 GREEN = "#2E7D4F"
 FRAME_BG = "#E6E3D6"
@@ -27,6 +28,7 @@ class AdvisorGui:
         self.advisor = advisor
         self.tactical_frame()
         self.objective_frame()
+        self.gif_frame()
         self.team_frame()
         self.suggestion_frame(self.tactic_var,self.obj_var,self.stars)
 
@@ -59,7 +61,7 @@ class AdvisorGui:
     def objective_frame(self):
         objective_frame = tk.Frame(self.window,width=200,height=250,bg=FRAME_BG,bd=2,relief="flat",highlightbackground="#A8B5A0",highlightthickness=1,borderwidth=0)
         objective_frame.grid_propagate(False)
-        objective_frame.grid(row=1, column=2,padx=10, pady=10)
+        objective_frame.grid(row=1, column=2, pady=10)
 
         tactic_label = tk.Label(objective_frame, text="Objective Choice", font=("Courier", 15), bg=FRAME_BG)
         tactic_label.grid(row=0, column=0)
@@ -247,3 +249,8 @@ class AdvisorGui:
                 y + size,
                 fill="blue"
             )
+
+    def gif_frame(self):
+        gif_frame = tk.Frame(self.window,width=200,height=250,bg=FRAME_BG,bd=2,relief="flat",highlightbackground="#A8B5A0",highlightthickness=1,borderwidth=0)
+        gif_frame.grid_propagate(False)
+        gif_frame.grid(row=1, column=1, pady=10,padx=10)
