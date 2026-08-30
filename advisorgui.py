@@ -1,14 +1,12 @@
 import tkinter as tk
 from tkinter import messagebox
-
-import advisor
-from advisor import Advisor
-from tactics import tactics_weight
+from positions import positions
+from formations import formations
 
 GREEN = "#2E7D4F"
 FRAME_BG = "#E6E3D6"
 BORDER_FRAME = "#A8B5A0"
-BG_COLOR ="#e8e5d8",
+BG_COLOR ="#e8e5d8"
 logo_ascii = """                                                                                                        
                                                                                                         
 ██████ ██▄  ▄██   ██████ ▄████▄ ▄█████ ██████ ██ ▄█████   ▄████▄ ████▄  ██  ██ ██ ▄█████ ▄████▄ █████▄  
@@ -29,7 +27,6 @@ class AdvisorGui:
         self.tactical_frame()
         self.objective_frame()
         self.team_frame()
-        self.field_frame()
         self.suggestion_frame(self.tactic_var,self.obj_var,self.stars)
 
         self.window.mainloop()
@@ -120,9 +117,34 @@ class AdvisorGui:
 
         def button_command():
             self.sugg_button.grid_forget()
-            self.text_advice = tk.Label(suggestion_frame,text=self.advisor.suggestion(tactic,objective.get(),stars = [star.get() for star in self.stars]),
-                                        font=("Courier",20,"bold"),wraplength=500,justify="center")
-            self.text_advice.grid(row=1,column=0,columnspan=3)
+
+            stars_values = [star.get() for star in self.stars]
+            objective_value = objective.get()
+            tactic_value = tactic.get()
+
+            tactic_advice = self.advisor.suggestion(
+                tactic_value,
+                objective_value,
+                stars_values
+            )
+
+            formation_advice = self.advisor.formation_suggestion(
+                objective_value,
+                stars_values
+            )
+            self.text_advice = tk.Label(
+                suggestion_frame,
+                text=f"{tactic_advice}\nFormation: {formation_advice}",
+                font=("Courier", 20, "bold"),
+                wraplength=500,
+                justify="center"
+            )
+            self.text_advice.grid(
+                row=1,
+                column=0,
+                columnspan=3
+            )
+            self.field_frame(formation_advice)
 
         def reset():
             self.obj_var.set("")
@@ -143,131 +165,56 @@ class AdvisorGui:
             tk.messagebox.showerror(message="Fill all the field first")
             return
 
-    def field_frame(self):
-        field_frame = tk.Frame(self.window, width=600, height=200, bg=FRAME_BG, bd=2, relief="flat",
-                              highlightbackground="#A8B5A0", highlightthickness=1, borderwidth=0)
+    def field_frame(self, formation):
+        field_frame = tk.Frame(
+            self.window,
+            width=600,
+            height=200,
+            bg=FRAME_BG,
+            bd=2,
+            relief="flat",
+            highlightbackground="#A8B5A0",
+            highlightthickness=1,
+            borderwidth=0
+        )
+
         field_frame.grid_propagate(False)
-        field_frame.grid(row=4, column=0, columnspan=3, padx=10, pady=10)
-        self.field_image = tk.PhotoImage(file="assets/soccer_field.png")
+        field_frame.grid(
+            row=4,
+            column=0,
+            columnspan=3,
+            padx=10,
+            pady=10
+        )
 
-        canvas = tk.Canvas(field_frame, width=600, height=200, highlightthickness=0)
+        self.field_image = tk.PhotoImage(
+            file="assets/soccer_field.png"
+        )
+
+        canvas = tk.Canvas(
+            field_frame,
+            width=600,
+            height=200,
+            highlightthickness=0
+        )
+
         canvas.grid(row=0, column=0)
-        canvas.create_image(0,0,image=self.field_image,anchor="nw")
 
-        tamanho = 20
+        canvas.create_image(
+            0,
+            0,
+            image=self.field_image,
+            anchor="nw"
+        )
 
-        canvas.create_oval( #gk
-            10, 90, 10+tamanho, 90+tamanho,
-            fill="blue",
-            outline=""
-        )
-        canvas.create_oval( #cb_center
-            60, 90, 60+tamanho, 90+tamanho,
-            fill="blue",
-            outline=""
-        )
-        canvas.create_oval( #cb_left
-            80, 60, 80+tamanho, 60+tamanho,
-            fill="blue",
-            outline=""
-        )
-        canvas.create_oval( #cb_right
-            80, 120, 80+tamanho, 120+tamanho,
-            fill="blue",
-            outline=""
-        )
-        canvas.create_oval(  # fb_right
-            80, 170, 80+tamanho, 170+tamanho,
-            fill="blue",
-            outline=""
-        )
-        canvas.create_oval(  # fb_left
-            80, 10, 80+tamanho, 10+tamanho,
-            fill="blue",
-            outline=""
-        )
-        canvas.create_oval(  # dm_center
-            160, 90, 160 + tamanho, 90 + tamanho,
-            fill="blue",
-            outline=""
-        )
-        canvas.create_oval(  # dm_right
-            180, 120, 180 + tamanho, 120 + tamanho,
-            fill="blue",
-            outline=""
-        )
-        canvas.create_oval(  # dm_left
-            180, 60, 180 + tamanho, 60 + tamanho,
-            fill="blue",
-            outline=""
-        )
-        canvas.create_oval(  # wb_left
-            180, 10, 180 + tamanho, 10 + tamanho,
-            fill="blue",
-            outline=""
-        )
-        canvas.create_oval(  # wb_right
-            180, 170, 180 + tamanho, 170 + tamanho,
-            fill="blue",
-            outline=""
-        )
-        canvas.create_oval(  # cm_right
-            300, 120, 300 + tamanho, 120 + tamanho,
-            fill="blue",
-            outline=""
-        )
-        canvas.create_oval(  # cm_left
-            300, 60, 300 + tamanho, 60 + tamanho,
-            fill="blue",
-            outline=""
-        )
-        canvas.create_oval(  # wm_left
-            300, 10, 300 + tamanho, 10 + tamanho,
-            fill="blue",
-            outline=""
-        )
-        canvas.create_oval(  # wm_right
-            300, 170, 300 + tamanho, 170 + tamanho,
-            fill="blue",
-            outline=""
-        )
-        canvas.create_oval(  # cam_center
-            420, 90, 420 + tamanho, 90 + tamanho,
-            fill="blue",
-            outline=""
-        )
-        canvas.create_oval(  # cam_right
-            450, 120, 450 + tamanho, 120 + tamanho,
-            fill="blue",
-            outline=""
-        )
-        canvas.create_oval(  # cam_left
-            450, 60, 450 + tamanho, 60 + tamanho,
-            fill="blue",
-            outline=""
-        )
-        canvas.create_oval(  # st_center
-            530, 90, 530 + tamanho, 90 + tamanho,
-            fill="blue",
-            outline=""
-        )
-        canvas.create_oval(  # st_right
-            550, 120, 550 + tamanho, 120 + tamanho,
-            fill="blue",
-            outline=""
-        )
-        canvas.create_oval(  # st_left
-            550, 60, 550 + tamanho, 60 + tamanho,
-            fill="blue",
-            outline=""
-        )
-        canvas.create_oval(  # w_left
-            500, 10, 500 + tamanho, 10 + tamanho,
-            fill="blue",
-            outline=""
-        )
-        canvas.create_oval(  # w_right
-            500, 170, 500 + tamanho, 170 + tamanho,
-            fill="blue",
-            outline=""
-        )
+        size = 20
+
+        for position in formations[formation]["positions"]:
+            x, y = positions[position]
+
+            canvas.create_oval(
+                x, y,
+                x + size,
+                y + size,
+                fill="blue"
+            )

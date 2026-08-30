@@ -1,5 +1,6 @@
 from tactics import tactics,tactics_weight
 from objectives import objectives,objectives_weight
+from formations import formations,formation_weight
 
 class Advisor:
 
@@ -33,9 +34,9 @@ class Advisor:
         final_scores = {}
         for tactic in tactics_weight:
             tactical_fit = 0
-            tactical_weights = list(tactics_weight[tactic].values())
-            for star, tactical_weights in zip(stars,tactical_weights):
-                tactical_fit += star * tactical_weights
+            weights = list(tactics_weight[tactic].values())
+            for star, weight in zip(stars,weights):
+                tactical_fit += star * weight
             tactical_dict[tactic] = tactical_fit
             objective_fit = objectives_weight[ambition][tactic]
 
@@ -52,6 +53,23 @@ class Advisor:
                     key=lambda item: item[1],
                     reverse=True
             )
-            return f"You should use: {best_tactic[0]}"
+            return f"You should use: {best_tactic[0][0]}"
 
         return f"You should use: {best_tactic[0][0]}"
+
+
+    def formation_suggestion(self,ambition,stars):
+
+        formation_dict = {}
+        for formation in formation_weight:
+            form = 0
+            weights = list(formation_weight[formation].values())
+            for star, weight in zip(stars, weights):
+                form += star * weight
+            formation_dict[formation] = form
+            print(formation_dict)
+        best_formation = sorted(formation_dict.items(), key=lambda item: item[1], reverse=True)
+
+        return best_formation[0][0]
+
+

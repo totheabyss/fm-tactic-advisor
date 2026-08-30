@@ -92,3 +92,39 @@ formations = {
     }
 
 }
+
+formation_weight = {
+    "442": {
+        "defense": 4,
+        "mid": 3,
+        "attack": 2
+    },
+
+    "433": {
+        "defense": 2,
+        "mid": 3,
+        "attack": 4
+    },
+
+    "4231": {
+        "defense": 3,
+        "mid": 3,
+        "attack": 3
+    },
+
+    "352": {
+        "defense": 3,
+        "mid": 4,
+        "attack": 2
+    },
+    "343" : {
+        "defense": 3,
+        "mid": 2,
+        "attack": 4
+    },
+    "4141" : {
+        "defense": 5,
+        "mid": 3,
+        "attack": 1
+    }
+}

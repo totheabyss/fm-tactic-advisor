@@ -1,9 +1,9 @@
 
 positions = {
-    "GK" : (10,90) ,
-    "cb_left" : (80,90),
+    "gk" : (10,90) ,
+    "cb_left" : (80,55),
     "cb_center": (60,90),
-    "cb_right": (80,120),
+    "cb_right": (80,125),
     "fb_left" : (80,10),
     "fb_right" : (80,170),
     "wb_left" : (180,10),
