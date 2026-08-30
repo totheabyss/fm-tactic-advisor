@@ -2,6 +2,7 @@ import tkinter as tk
 from tkinter import messagebox
 from positions import positions
 from formations import formations
+from tkinter import ttk
 
 GREEN = "#2E7D4F"
 FRAME_BG = "#E6E3D6"
@@ -103,6 +104,34 @@ class AdvisorGui:
                     selectcolor=BG_COLOR
                 ).grid(row=e+1,column=star)
 
+        position_frame = tk.Frame(team_frame, bg=FRAME_BG)
+        position_frame.grid(row=4, column=0, columnspan=6, pady=5)
+
+        tk.Label(
+            position_frame,
+            text="Position of your best player",
+            bg=FRAME_BG
+        ).grid(row=0, column=0)
+
+        self.best_position = ttk.Combobox(
+            position_frame,
+            values=[
+                "GK",
+                "CB",
+                "FB",
+                "WB",
+                "DM",
+                "CM",
+                "WM",
+                "CAM",
+                "Winger",
+                "ST"
+            ],
+            state="readonly",
+            width=12
+        )
+        self.best_position.grid(row=0, column=1, padx=5)
+
 
 
     def suggestion_frame(self,tactic,objective,stars):
@@ -129,7 +158,7 @@ class AdvisorGui:
             )
 
             formation_advice = self.advisor.formation_suggestion(
-                objective_value,
+                self.best_position.get(),
                 stars_values
             )
             self.text_advice = tk.Label(

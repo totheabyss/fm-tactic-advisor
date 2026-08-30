@@ -57,12 +57,21 @@ class Advisor:
 
         return f"You should use: {best_tactic[0][0]}"
 
+    def has_position(self,formation, player_position):
+        if not player_position:
+            return False
+        player_position = player_position.lower()
+        for position in formations[formation]["positions"]:
+            if position.startswith(player_position):
+                return True
+        return False
 
-    def formation_suggestion(self,ambition,stars):
-
+    def formation_suggestion(self,best_position,stars):
         formation_dict = {}
         for formation in formation_weight:
             form = 0
+            if self.has_position(formation,best_position):
+                form += 5
             weights = list(formation_weight[formation].values())
             for star, weight in zip(stars, weights):
                 form += star * weight

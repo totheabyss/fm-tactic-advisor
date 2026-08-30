@@ -25,8 +25,8 @@ formations = {
         "dm_center",
         "cm_right",
         "cm_left",
-        "w_left",
-        "w_right",
+        "winger_left",
+        "winger_right",
         "st_center"
         ]
     },
@@ -40,8 +40,8 @@ formations = {
         "dm_right",
         "dm_left",
         "cam_center",
-        "w_left",
-        "w_right",
+        "winger_left",
+        "winger_right",
         "st_center"
         ]
     },
@@ -70,8 +70,8 @@ formations = {
         "wb_right",
         "dm_right",
         "dm_left",
-        "w_left",
-        "w_right",
+        "winger_left",
+        "winger_right",
         "st_center"
         ]
     },
