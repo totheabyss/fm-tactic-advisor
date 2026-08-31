@@ -1,7 +1,7 @@
 objectives = {
     "Avoid Relegation": 1,
     "Mid Table": 2,
-    "European/Libertadores Places": 3,
+    "European Places": 3,
     "Title Fight": 4
 }
 
@@ -18,7 +18,7 @@ objectives_weight = {
         "Counter Attack" : 3,
         "Catenaccio" : 3
     },
-    "European/Libertadores Places": {
+    "European Places": {
         "GegenPress" : 4,
         "Possession" : 4,
         "Counter Attack" : 4,

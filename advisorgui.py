@@ -3,7 +3,7 @@ from tkinter import messagebox
 from positions import positions
 from formations import formations
 from tkinter import ttk
-from gifs import objective_gifs,tactical_gifs
+from gifs import objective_gifs,tactical_gifs,GifPlayer
 
 GREEN = "#2E7D4F"
 FRAME_BG = "#E6E3D6"
@@ -28,7 +28,7 @@ class AdvisorGui:
         self.advisor = advisor
         self.tactical_frame()
         self.objective_frame()
-        self.gif_frame()
+        self.gif_frame(self.tactic_var.get(),self.obj_var.get())
         self.team_frame()
         self.suggestion_frame(self.tactic_var,self.obj_var,self.stars)
 
@@ -42,8 +42,8 @@ class AdvisorGui:
         tactic_label = tk.Label(tactic_frame,text="Tactical Choice",font=("Courier", 15),bg=FRAME_BG)
         tactic_label.grid(row=0,column=0)
 
-        show_tactics_label = tk.Label(tactic_frame, text="* Choose a tactic *", wraplength=180, justify="left", bg=FRAME_BG)
-        show_tactics_label.grid(row=6,column=0)
+        self.show_tactics_label = tk.Label(tactic_frame, text="* Choose a tactic *", wraplength=180, justify="left", bg=FRAME_BG)
+        self.show_tactics_label.grid(row=6,column=0)
 
         self.tactic_var = tk.StringVar(value="")
         for row, (name, description) in enumerate(self.advisor.get_tactics()):
@@ -52,7 +52,7 @@ class AdvisorGui:
                 text=name,
                 variable=self.tactic_var,
                 value=name,
-                command=lambda description = description: show_tactics_label.config(text=f"{self.tactic_var.get()} : {description}"),
+                command=lambda description = description: self.update_tactic(description),
                 bg=BG_COLOR,
                 selectcolor=BG_COLOR
             ).grid(row=row+1, column=0)
@@ -63,8 +63,8 @@ class AdvisorGui:
         objective_frame.grid_propagate(False)
         objective_frame.grid(row=1, column=2, pady=10)
 
-        tactic_label = tk.Label(objective_frame, text="Objective Choice", font=("Courier", 15), bg=FRAME_BG)
-        tactic_label.grid(row=0, column=0)
+        objective_label = tk.Label(objective_frame, text="Objective Choice", font=("Courier", 15), bg=FRAME_BG)
+        objective_label.grid(row=0, column=0)
 
         self.obj_var = tk.StringVar(value="")
 
@@ -75,7 +75,8 @@ class AdvisorGui:
                 variable=self.obj_var,
                 value=obj,
                 bg=BG_COLOR,
-                selectcolor=BG_COLOR
+                selectcolor=BG_COLOR,
+                command=self.update_objective_gif
             ).grid(row=row+1,column=0)
 
 
@@ -193,7 +194,7 @@ class AdvisorGui:
         reset_button.grid(row=2,column=1)
 
         if tactic == "" or objective == "" or stars[0] == 0 or stars[1] == 0 or stars[2] ==0:
-            tk.messagebox.showerror(message="Fill all the field first")
+            messagebox.showerror(message="Fill all the field first")
             return
 
     def field_frame(self, formation):
@@ -250,7 +251,44 @@ class AdvisorGui:
                 fill="blue"
             )
 
-    def gif_frame(self):
+    def update_tactic_gif(self):
+        tactic = self.tactic_var.get()
+        self.tactic_gif.change_gif(
+            tactical_gifs[tactic]
+        )
+
+
+
+    def update_tactic(self, description):
+        self.show_tactics_label.config(
+            text=f"{self.tactic_var.get()} : {description}"
+        )
+
+        self.update_tactic_gif()
+
+    def update_objective_gif(self):
+        objective = self.obj_var.get()
+        gif2 = objective_gifs[objective]
+        self.objective_gif.change_gif(gif2)
+
+    def gif_frame(self,tactic,objective):
         gif_frame = tk.Frame(self.window,width=200,height=250,bg=FRAME_BG,bd=2,relief="flat",highlightbackground="#A8B5A0",highlightthickness=1,borderwidth=0)
         gif_frame.grid_propagate(False)
         gif_frame.grid(row=1, column=1, pady=10,padx=10)
+
+
+        gif = tactical_gifs[tactic]
+
+        gif2 = objective_gifs[objective]
+
+        self.tactic_gif = GifPlayer(
+            gif_frame,
+            gif,
+            row=0
+        )
+
+        self.objective_gif = GifPlayer(
+            gif_frame,
+            gif2,
+            row=1
+        )

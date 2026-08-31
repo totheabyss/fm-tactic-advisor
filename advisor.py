@@ -4,15 +4,6 @@ from formations import formations,formation_weight
 
 class Advisor:
 
-    def __init__(self):
-        self.tact_keys = []
-        self.tact_values = None
-        self.objec_keys = None
-        self.chosen_tact = None
-        self.ambition = None
-        self.stars = []
-        self.final_score = 0
-
     def get_tactics(self):
         self.tact_keys = list(tactics.keys())
         self.tact_values = list(tactics.values())
@@ -76,7 +67,7 @@ class Advisor:
             for star, weight in zip(stars, weights):
                 form += star * weight
             formation_dict[formation] = form
-            print(formation_dict)
+
         best_formation = sorted(formation_dict.items(), key=lambda item: item[1], reverse=True)
 
         return best_formation[0][0]
